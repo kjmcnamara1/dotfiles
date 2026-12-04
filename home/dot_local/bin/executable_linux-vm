@@ -4,7 +4,7 @@
 #   <distro>-vm install       prompt for resources, then boot the distro's live installer
 #   <distro>-vm launch [-k]   start VM and open a VNC viewer (-k keeps it running after)
 #   <distro>-vm stop|status|remove
-#   <distro>-vm snapshot|restore <name>, snapshots   save/roll back the stopped VM's disk
+#   <distro>-vm snapshot [-f] <name>, restore <name>, snapshots   save (-f overwrites)/roll back the stopped VM's disk
 #   shared folder (~/Public): in the guest run: sudo mount -t 9p -o trans=virtio shared /mnt
 
 set -euo pipefail
@@ -217,14 +217,26 @@ copy_storage() {
 }
 
 snapshot() {
-  local name=${1:?usage: $distro-vm snapshot <name>}
+  local name= force=false arg
+  for arg; do
+    case $arg in
+      -f | --force) force=true ;;
+      *) name=$arg ;;
+    esac
+  done
+  : "${name:?usage: $distro-vm snapshot [-f|--force] <name>}"
   require_stopped
-  [[ ! -e $snapshots/$name ]] || {
-    echo "snapshot exists: $name" >&2
+  if [[ -e $snapshots/$name ]] && ! $force; then
+    echo "snapshot exists: $name (overwrite with -f)" >&2
     exit 1
-  }
+  fi
   mkdir -p "$snapshots"
-  copy_storage "$storage" "$snapshots/$name"
+  # copy beside the old snapshot first, so a failed copy doesn't lose it
+  local tmp="$snapshots/.$name.tmp"
+  rm -rf "$tmp"
+  copy_storage "$storage" "$tmp"
+  rm -rf "${snapshots:?}/$name"
+  mv "$tmp" "$snapshots/$name"
   echo "saved $title snapshot: $name"
 }
 
@@ -255,7 +267,10 @@ case ${1:-} in
     dc ps
     ;;
   remove) remove ;;
-  snapshot) snapshot "${2:-}" ;;
+  snapshot)
+    shift
+    snapshot "$@"
+    ;;
   restore) restore "${2:-}" ;;
   snapshots) ls -1 "$snapshots" 2> /dev/null ;;
   *)
