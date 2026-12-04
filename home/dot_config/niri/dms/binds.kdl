@@ -4,7 +4,7 @@ binds {
     Alt+XF86AudioRaiseVolume allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "increment" "1"; }
     Alt+XF86MonBrightnessDown allow-when-locked=true { spawn "dms" "ipc" "call" "brightness" "decrement" "1" ""; }
     Alt+XF86MonBrightnessUp allow-when-locked=true { spawn "dms" "ipc" "call" "brightness" "increment" "1" ""; }
-    Mod+Delete hotkey-overlay-title="Task Manager" { spawn "dms" "ipc" "call" "processlist" "focusOrToggle"; }
+    Mod+Alt+Delete hotkey-overlay-title="Task Manager" { spawn "dms" "ipc" "call" "processlist" "focusOrToggle"; }
     Ctrl+Print hotkey-overlay-title="Screenshot: Focused Window" { spawn "dms" "screenshot" "window"; }
     Ctrl+XF86AudioLowerVolume allow-when-locked=true { spawn "dms" "ipc" "call" "mpris" "decrement" "5"; }
     Ctrl+XF86AudioRaiseVolume allow-when-locked=true { spawn "dms" "ipc" "call" "mpris" "increment" "5"; }
@@ -24,7 +24,7 @@ binds {
     Mod+E hotkey-overlay-title="File Manager: Yazi" { spawn "tui-launch" "yazi"; }
     Mod+M hotkey-overlay-title="Dashboard: Media" { spawn "dms" "ipc" "call" "dash" "toggle" "media"; }
     Mod+Minus hotkey-overlay-title="Power Menu: Toggle" { spawn "dms" "ipc" "call" "powermenu" "toggle"; }
-    Mod+Backspace hotkey-overlay-title="Power Menu: Toggle" { spawn "dms" "ipc" "call" "powermenu" "toggle"; }
+    Mod+Delete hotkey-overlay-title="Power Menu: Toggle" { spawn "dms" "ipc" "call" "powermenu" "toggle"; }
     Mod+N hotkey-overlay-title="Dismiss All Notifications" { spawn "dms" "ipc" "call" "notifications" "dismissAllPopups"; }
     Mod+Shift+N hotkey-overlay-title="Notification Center" { spawn "dms" "ipc" "call" "notifications" "toggle"; }
     Mod+O hotkey-overlay-title="Dashboard: Toggle" { spawn "dms" "ipc" "call" "dash" "toggle" ""; }
@@ -94,7 +94,7 @@ binds {
     Mod+Alt+T { switch-focus-between-floating-and-tiling; }
     Mod+BracketLeft { consume-or-expel-window-left; }
     Mod+BracketRight { consume-or-expel-window-right; }
-    Mod+C hotkey-overlay-title="Window: Close" repeat=false { close-window; }
+    Mod+Backspace hotkey-overlay-title="Window: Close" repeat=false { close-window; }
     Mod+Ctrl+C hotkey-overlay-title="Window: Kill" repeat=false { spawn "sh" "-c" "pid=$(niri msg -j focused-window | jq -r '.pid // empty'); [ -n \"$pid\" ] && kill \"$pid\""; }
     Mod+Ctrl+End { move-column-to-last; }
     Mod+Ctrl+Home { move-column-to-first; }
